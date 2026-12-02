@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "public customer",
+          "nodeLineageTag": "80cace9f-f5d4-4043-b77e-d2d5105cf5b0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 546.68032371705613,
+            "y": 344.62181872342626
+          },
+          "nodeIndex": "public first_rental",
+          "nodeLineageTag": "043a9a75-b10e-4a7a-ae76-65eb89cc3ffe",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 347.829498965355,
+            "y": 0
+          },
+          "nodeIndex": "public rental",
+          "nodeLineageTag": "2fd7b1fc-e35c-427f-a8d0-691376805975",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 422.71213012868151
+          },
+          "nodeIndex": "public payment",
+          "nodeLineageTag": "3cf41e73-55f3-4b2d-aeb5-1b68c01b4afa",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 335.61734991632341,
+            "y": 572.54488886987974
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "f95aeeb0-173b-445c-85b0-4ca6684b40a5",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1512.1439608676446,
+            "y": 562.71455467819214
+          },
+          "nodeIndex": "public category",
+          "nodeLineageTag": "4df6dbe9-adf9-4e27-afdd-62f3bf03ae3e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1231.0079230114322,
+            "y": 0
+          },
+          "nodeIndex": "public film",
+          "nodeLineageTag": "77515a4f-e097-4ad3-acb9-a16c37ef4379",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1552.2236758367169,
+            "y": 3.1197671215941227
+          },
+          "nodeIndex": "public film_category",
+          "nodeLineageTag": "0c8ba9d5-6a99-411b-98ed-89d85b536526",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 678.36760907846417,
+            "y": 13.098988830742705
+          },
+          "nodeIndex": "public inventory",
+          "nodeLineageTag": "1aefbcae-e6e9-4700-9c32-a741889d10f4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 906.83416235204925,
+            "y": 519.39415274743533
+          },
+          "nodeIndex": "public store",
+          "nodeLineageTag": "f2b6223e-eb14-483e-9eeb-1fe65b2a4d4e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 61.444551542319694,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

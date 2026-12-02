@@ -1,0 +1,111 @@
+relationship c4dba096-ba98-4b67-9174-1bd358a20ac0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public customer'.create_date
+	toColumn: LocalDateTable_d1835845-3de0-4dc8-b4dc-52aa1c861e40.Date
+
+relationship 417ede96-f89b-4d01-ab9a-a029208208a8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public customer'.last_update
+	toColumn: LocalDateTable_7ce980b5-c206-45c5-9a0c-75e2be6c61f1.Date
+
+relationship 057a1f72-5df0-4cbc-8a35-0b66f6b25a34
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public rental'.rental_date
+	toColumn: LocalDateTable_e218f849-38df-468f-8f0e-489a901d29bd.Date
+
+relationship efa11942-2383-4c5e-85a0-7888eca19ae5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public rental'.return_date
+	toColumn: LocalDateTable_e6649e0f-e1db-4a68-979f-4c414b7d17a7.Date
+
+relationship 9792187e-fce2-4f9f-8d48-8f995e5a115b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public rental'.last_update
+	toColumn: LocalDateTable_4ee19baa-94c8-4a9f-a6c5-24c32ffafdf2.Date
+
+relationship 2d7e8ace-ab20-4279-acfc-da68df90e783
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public first_rental'.first_rental_date
+	toColumn: LocalDateTable_1e1b7cb9-d4fd-4812-b0fe-37f8d1e87901.Date
+
+relationship 7af7bc7d-2041-465f-9159-8b4469018a32
+	fromColumn: 'public rental'.customer_id
+	toColumn: 'public customer'.customer_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 842b759b-783f-47e5-9716-9fba56c3e945
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public payment'.payment_date
+	toColumn: LocalDateTable_7f198781-7182-4979-93c3-4b4a5d0bffa9.Date
+
+relationship 93498d51-1774-60e2-c6f2-d89ee57c07d0
+	fromColumn: 'public rental'.Rental_Just_Date
+	toColumn: DimDate.Date
+
+relationship 08cd2c9e-bd10-14bc-2d21-633a32a3dfa6
+	fromColumn: 'public payment'.rental_id
+	toColumn: 'public rental'.rental_id
+
+relationship 7ca3d041-51f2-5fc4-1782-73934d7d71d1
+	fromColumn: 'public rental'.customer_id
+	toColumn: 'public first_rental'.customer_id
+
+relationship 60bc18cd-67e5-4b98-b87e-670a31f9e61f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public film'.last_update
+	toColumn: LocalDateTable_db8e9930-81d0-4dfd-9eb5-91dec501240d.Date
+
+relationship 8b99ed3d-3fc9-4885-9ce5-c135ef56c376
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public inventory'.last_update
+	toColumn: LocalDateTable_7c60f41a-ed65-4bb3-95cb-0716074d7b5b.Date
+
+relationship b33fa63c-dd50-4cda-9852-78948dec6d39
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public film_category'.last_update
+	toColumn: LocalDateTable_b046f047-276d-4085-b685-7644ec9a1db4.Date
+
+relationship 2d2f50aa-8da7-4a86-a6ce-99fb67a5092a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public category'.last_update
+	toColumn: LocalDateTable_c6ed2d8e-df9c-4d42-b509-d0a9450e7c30.Date
+
+relationship f30f2ee2-8e07-42ac-bf27-0cdaa8c3abea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public store'.last_update
+	toColumn: LocalDateTable_d1095b2d-05de-4b8c-9e7a-ce655e6508b6.Date
+
+relationship 44759bc4-7e0d-4e46-b040-a2578b1b00f9
+	fromColumn: 'public inventory'.film_id
+	toColumn: 'public film'.film_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5a056e78-84af-47a1-a58c-92eca2d848e3
+	fromColumn: 'public film_category'.film_id
+	toColumn: 'public film'.film_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship bb4d88ad-d5f7-4dbb-a6c6-560fa55f29b4
+	fromColumn: 'public film_category'.category_id
+	toColumn: 'public category'.category_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 795eef75-94aa-4c8d-8f72-2e94111872cc
+	isActive: false
+	fromColumn: 'public payment'.customer_id
+	toColumn: 'public customer'.customer_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 488709c5-65b6-e42a-9e16-5ba26f5a3bcc
+	fromColumn: 'public rental'.inventory_id
+	toColumn: 'public inventory'.inventory_id
+
+relationship 3fb7726e-d826-42a5-167d-3dfa1ed29cfa
+	fromColumn: 'public inventory'.store_id
+	toColumn: 'public store'.store_id
+

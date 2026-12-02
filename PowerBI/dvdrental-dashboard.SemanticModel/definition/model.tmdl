@@ -1,0 +1,41 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public customer","public rental","public first_rental","public payment","public film","public inventory","public film_category","public category","public store"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public customer'
+ref table DateTableTemplate_90139d7b-dec9-4489-bc5d-88becaeb78ff
+ref table LocalDateTable_d1835845-3de0-4dc8-b4dc-52aa1c861e40
+ref table LocalDateTable_7ce980b5-c206-45c5-9a0c-75e2be6c61f1
+ref table 'public rental'
+ref table LocalDateTable_e218f849-38df-468f-8f0e-489a901d29bd
+ref table LocalDateTable_e6649e0f-e1db-4a68-979f-4c414b7d17a7
+ref table LocalDateTable_4ee19baa-94c8-4a9f-a6c5-24c32ffafdf2
+ref table 'public first_rental'
+ref table LocalDateTable_1e1b7cb9-d4fd-4812-b0fe-37f8d1e87901
+ref table 'public payment'
+ref table LocalDateTable_7f198781-7182-4979-93c3-4b4a5d0bffa9
+ref table DimDate
+ref table 'public film'
+ref table LocalDateTable_db8e9930-81d0-4dfd-9eb5-91dec501240d
+ref table 'public inventory'
+ref table LocalDateTable_7c60f41a-ed65-4bb3-95cb-0716074d7b5b
+ref table 'public film_category'
+ref table LocalDateTable_b046f047-276d-4085-b685-7644ec9a1db4
+ref table 'public category'
+ref table LocalDateTable_c6ed2d8e-df9c-4d42-b509-d0a9450e7c30
+ref table 'public store'
+ref table LocalDateTable_d1095b2d-05de-4b8c-9e7a-ce655e6508b6
+
+ref cultureInfo en-GB
+

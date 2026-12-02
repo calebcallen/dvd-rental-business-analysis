@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "5c87c4663c7beb0aa54a",
+  "position": {
+    "x": 1272.0454278966147,
+    "y": 220.24087505653361,
+    "z": 5000,
+    "height": 92.624667079850582,
+    "width": 179.07435635437778,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public rental"
+                    }
+                  },
+                  "Property": "Existing Customers"
+                }
+              },
+              "queryRef": "public rental.Existing Customers",
+              "nativeQueryRef": "Existing Customers"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public rental"
+                  }
+                },
+                "Property": "Existing Customers"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7511dbfd08eb19719eb4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public rental"
+              }
+            },
+            "Property": "Existing Customers"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

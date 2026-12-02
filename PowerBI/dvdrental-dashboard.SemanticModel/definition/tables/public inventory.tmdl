@@ -1,0 +1,53 @@
+table 'public inventory'
+	lineageTag: 1aefbcae-e6e9-4700-9c32-a741889d10f4
+
+	column inventory_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b737c776-5185-49ea-a268-f0cb6f8939ec
+		summarizeBy: none
+		sourceColumn: inventory_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column film_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8377b8ff-0b52-4e69-b62d-1043ab51311e
+		summarizeBy: none
+		sourceColumn: film_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c596b8a-5d33-40b4-b57e-3a2949a4ca67
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_update
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4ed07c77-5363-4cfb-9b26-594d0797c0ff
+		summarizeBy: none
+		sourceColumn: last_update
+
+		variation Variation
+			isDefault
+			relationship: 8b99ed3d-3fc9-4885-9ce5-c135ef56c376
+			defaultHierarchy: LocalDateTable_7c60f41a-ed65-4bb3-95cb-0716074d7b5b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public inventory' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "dvdrental"),
+				    public_inventory = Source{[Schema="public",Item="inventory"]}[Data]
+				in
+				    public_inventory
+

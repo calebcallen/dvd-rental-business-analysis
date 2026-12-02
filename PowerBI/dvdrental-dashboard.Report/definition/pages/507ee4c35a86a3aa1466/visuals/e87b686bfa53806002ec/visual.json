@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "e87b686bfa53806002ec",
+  "position": {
+    "x": 703.94746980686443,
+    "y": 220.24087505653361,
+    "z": 3000,
+    "height": 92.624667079850582,
+    "width": 162.60774887351548,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public rental"
+                    }
+                  },
+                  "Property": "Total Rentals"
+                }
+              },
+              "queryRef": "public rental.Total Rentals",
+              "nativeQueryRef": "Total Rentals"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public rental"
+                  }
+                },
+                "Property": "Total Rentals"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1923f980115171c356b7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public rental"
+              }
+            },
+            "Property": "Total Rentals"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

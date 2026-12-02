@@ -1,0 +1,160 @@
+table 'public rental'
+	lineageTag: 2fd7b1fc-e35c-427f-a8d0-691376805975
+
+	measure 'Total Rentals' =
+			
+			DISTINCTCOUNT('public rental'[rental_id])
+		formatString: 0
+		lineageTag: a0c20791-2db0-4b15-8518-558e63f9c96c
+
+	measure 'New Customers' =
+			
+			VAR StartDate =
+			    MIN('DimDate'[Date])
+			VAR EndDate =
+			    MAX('DimDate'[Date])
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            VALUES('public rental'[customer_id]),
+			            VAR FirstRentalDate =
+			                LOOKUPVALUE(
+			                    'public first_rental'[first_rental_date],
+			                    'public first_rental'[customer_id],
+			                    'public rental'[customer_id]
+			                )
+			            RETURN
+			                FirstRentalDate >= StartDate
+			                    && FirstRentalDate < EndDate + 1
+			        )
+			    )
+		formatString: 0
+		lineageTag: d2443717-54d5-4cf5-a9a3-450e0f81e457
+
+	measure 'Existing Customers' =
+			
+			VAR StartDate =
+			    MIN('DimDate'[Date])
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            VALUES('public rental'[customer_id]),
+			            VAR FirstRentalDate =
+			                LOOKUPVALUE(
+			                    'public first_rental'[first_rental_date],
+			                    'public first_rental'[customer_id],
+			                    'public rental'[customer_id]
+			                )
+			            RETURN
+			                FirstRentalDate < StartDate
+			        )
+			    )
+		formatString: 0
+		lineageTag: 56fcda75-385a-4645-af0f-04f531abe622
+
+	column rental_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4be78e8d-2a11-4949-9954-6425893be23b
+		summarizeBy: none
+		sourceColumn: rental_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rental_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3faf2784-56ed-4194-a694-f6dea94b8fa8
+		summarizeBy: none
+		sourceColumn: rental_date
+
+		variation Variation
+			isDefault
+			relationship: 057a1f72-5df0-4cbc-8a35-0b66f6b25a34
+			defaultHierarchy: LocalDateTable_e218f849-38df-468f-8f0e-489a901d29bd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column inventory_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3231bdd9-50a6-4853-9dd2-1f1b15a8ee94
+		summarizeBy: none
+		sourceColumn: inventory_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fdbaad42-a96d-4b42-b625-80c4ef639b99
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e490a75c-c109-4383-99f5-1b2aae250dd3
+		summarizeBy: none
+		sourceColumn: return_date
+
+		variation Variation
+			isDefault
+			relationship: efa11942-2383-4c5e-85a0-7888eca19ae5
+			defaultHierarchy: LocalDateTable_e6649e0f-e1db-4a68-979f-4c414b7d17a7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column staff_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c1d4ba22-acb3-43cf-bba8-0c25dfc63dbc
+		summarizeBy: sum
+		sourceColumn: staff_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_update
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 24279cf2-b1f0-4322-b2f6-e1d9f632e658
+		summarizeBy: none
+		sourceColumn: last_update
+
+		variation Variation
+			isDefault
+			relationship: 9792187e-fce2-4f9f-8d48-8f995e5a115b
+			defaultHierarchy: LocalDateTable_4ee19baa-94c8-4a9f-a6c5-24c32ffafdf2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rental_Just_Date =
+			
+			DATE(
+			    YEAR('public rental'[rental_date]),
+			    MONTH('public rental'[rental_date]),
+			    DAY('public rental'[rental_date])
+			)
+		formatString: Long Date
+		lineageTag: be9a9b2c-2417-4332-a3b9-e945b3079f71
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'public rental' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "dvdrental"),
+				    public_rental = Source{[Schema="public",Item="rental"]}[Data]
+				in
+				    public_rental
+
+	annotation PBI_ResultType = Table
+

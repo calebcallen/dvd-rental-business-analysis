@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "dvdrental-dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a9336240-15ba-4ad7-8e6e-2cd1d6da29de"
+  }
+}

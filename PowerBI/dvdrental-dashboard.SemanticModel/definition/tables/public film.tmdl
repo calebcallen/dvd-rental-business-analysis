@@ -1,0 +1,151 @@
+table 'public film'
+	lineageTag: 77515a4f-e097-4ad3-acb9-a16c37ef4379
+
+	measure 'Top Film' =
+			
+			VAR FilmRanking =
+			    TOPN(
+			        1,
+			        ADDCOLUMNS(
+			            VALUES('public film'[title]),
+			            "FilmRevenue", [Total Revenue]
+			        ),
+			        [FilmRevenue], DESC,
+			        'public film'[title], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        FilmRanking,
+			        'public film'[title],
+			        ", "
+			    )
+		lineageTag: 71016c38-7d95-4a23-b029-f88c4c365703
+
+	column film_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fefdf99d-a011-4577-b76b-4d362a1871b4
+		summarizeBy: none
+		sourceColumn: film_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: e6223bc9-f7f1-462c-b8c3-1198e4966186
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: d2ea3d86-9bb8-486d-8643-ad055f1ecf21
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: fdd6270c-5c3f-4262-a6cd-b71525d8cde1
+		summarizeBy: sum
+		sourceColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 39e6d904-9e7e-44db-9575-07141125f0c6
+		summarizeBy: sum
+		sourceColumn: language_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rental_duration
+		dataType: int64
+		formatString: 0
+		lineageTag: d7d21f05-0075-43aa-ae28-6ad90c043252
+		summarizeBy: sum
+		sourceColumn: rental_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column rental_rate
+		dataType: double
+		lineageTag: 93c8a60f-6418-4a69-b936-90c9d3e0946d
+		summarizeBy: sum
+		sourceColumn: rental_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column length
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dc8f4d8-e5d8-4a7f-b677-91d99efc02c0
+		summarizeBy: sum
+		sourceColumn: length
+
+		annotation SummarizationSetBy = Automatic
+
+	column replacement_cost
+		dataType: double
+		lineageTag: 2bce62d9-fbb3-4b53-b640-6bba43e278f1
+		summarizeBy: sum
+		sourceColumn: replacement_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rating
+		dataType: string
+		lineageTag: d2f2b6f8-d9ac-43d7-bc86-deef0b4b0410
+		summarizeBy: none
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_update
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f2288925-7209-4225-9533-d84bbc0577bc
+		summarizeBy: none
+		sourceColumn: last_update
+
+		variation Variation
+			isDefault
+			relationship: 60bc18cd-67e5-4b98-b87e-670a31f9e61f
+			defaultHierarchy: LocalDateTable_db8e9930-81d0-4dfd-9eb5-91dec501240d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column special_features
+		dataType: string
+		lineageTag: c192f0bd-c686-4aa5-8a2e-85931341e12a
+		summarizeBy: none
+		sourceColumn: special_features
+
+		annotation SummarizationSetBy = Automatic
+
+	column fulltext
+		dataType: string
+		lineageTag: 6774d2c5-e995-4a4c-af47-ab07a10806af
+		summarizeBy: none
+		sourceColumn: fulltext
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public film' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "dvdrental"),
+				    public_film = Source{[Schema="public",Item="film"]}[Data]
+				in
+				    public_film
+

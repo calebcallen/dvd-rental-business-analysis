@@ -1,0 +1,48 @@
+table DimDate
+	lineageTag: f95aeeb0-173b-445c-85b0-4ca6684b40a5
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Long Date
+		lineageTag: d1d8c50f-50d9-4f24-90aa-4b5625a67e16
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MonthNumber = MONTH(DimDate[Date])
+		formatString: 0
+		lineageTag: e723532d-ac2e-418b-b9f5-cb6a41cb4daf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(DimDate[Date])
+		formatString: 0
+		lineageTag: 0e7160b3-aa9d-4c3d-99c5-2c08d5a2da1c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(DimDate[Date], "MMMM")
+		lineageTag: ab0e66f8-d491-41bc-ae19-8a2214369290
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth = FORMAT(DimDate[Date], "YYYY-MM")
+		lineageTag: ba1c65e1-25f6-4a97-b0a3-bfef308370af
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source = CALENDAR(min('public rental'[rental_date]), MAX('public rental'[rental_date]))
+
+	annotation PBI_Id = 0a9dad311a9544ada23e9530eea80767
+

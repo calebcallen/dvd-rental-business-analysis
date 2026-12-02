@@ -1,0 +1,81 @@
+table 'public payment'
+	lineageTag: 3cf41e73-55f3-4b2d-aeb5-1b68c01b4afa
+
+	measure 'Total Revenue' =
+			
+			SUM('public payment'[amount])
+		lineageTag: 4fb34e8e-dd91-4f18-9228-5f61c6d139f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e72b694b-905d-4f9d-91cb-06650f2106c6
+		summarizeBy: sum
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 82152f44-cbad-4fd2-bbde-9743e0488052
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column staff_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ac8d4cb9-6511-44d3-a24b-6f6e6f6ec787
+		summarizeBy: sum
+		sourceColumn: staff_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rental_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 09c4b2c4-54a8-4d49-9c3a-02143825e798
+		summarizeBy: none
+		sourceColumn: rental_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 99af27f3-7019-4910-8849-06dad762a180
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d251dddb-301d-4796-a723-af3a1c022e30
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		variation Variation
+			isDefault
+			relationship: 842b759b-783f-47e5-9716-9fba56c3e945
+			defaultHierarchy: LocalDateTable_7f198781-7182-4979-93c3-4b4a5d0bffa9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public payment' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "dvdrental"),
+				    public_payment = Source{[Schema="public",Item="payment"]}[Data]
+				in
+				    public_payment
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,113 @@
+table 'public customer'
+	lineageTag: 80cace9f-f5d4-4043-b77e-d2d5105cf5b0
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 852bf753-75d2-4826-afa4-6b500301f31c
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 173bc799-b192-4d5b-912c-c0b590695a38
+		summarizeBy: sum
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: d3143478-1a9a-4950-ac3b-adf7b99b5d22
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 22d41ee6-44e9-4187-9167-82b61018774b
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: e3767c27-aa2b-47ad-a2c6-23ca29f0fbad
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c991efc5-643f-450e-9e99-e32d77ce0851
+		summarizeBy: sum
+		sourceColumn: address_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column activebool
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c7cdf3fc-bd7c-4505-9a05-5b337a2e63a7
+		summarizeBy: none
+		sourceColumn: activebool
+
+		annotation SummarizationSetBy = Automatic
+
+	column create_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d19b0aaa-2d1c-4f4d-b562-88f3e09f414e
+		summarizeBy: none
+		sourceColumn: create_date
+
+		variation Variation
+			isDefault
+			relationship: c4dba096-ba98-4b67-9174-1bd358a20ac0
+			defaultHierarchy: LocalDateTable_d1835845-3de0-4dc8-b4dc-52aa1c861e40.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_update
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ada8a0e2-cbbb-4758-ad7d-f4f1a4abdbaf
+		summarizeBy: none
+		sourceColumn: last_update
+
+		variation Variation
+			isDefault
+			relationship: 417ede96-f89b-4d01-ab9a-a029208208a8
+			defaultHierarchy: LocalDateTable_7ce980b5-c206-45c5-9a0c-75e2be6c61f1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column active
+		dataType: int64
+		formatString: 0
+		lineageTag: b4aed1e5-0c5b-46e2-bd41-2e35a8391709
+		summarizeBy: sum
+		sourceColumn: active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public customer' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "dvdrental"),
+				    public_customer = Source{[Schema="public",Item="customer"]}[Data]
+				in
+				    public_customer
+
+	annotation PBI_ResultType = Table
+

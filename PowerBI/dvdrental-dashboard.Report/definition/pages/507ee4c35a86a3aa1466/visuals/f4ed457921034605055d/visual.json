@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f4ed457921034605055d",
+  "position": {
+    "x": 1661.0690296319872,
+    "y": 220.24087505653361,
+    "z": 6000,
+    "height": 92.624667079850582,
+    "width": 162.60774887351548,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public category"
+                    }
+                  },
+                  "Property": "Top Category"
+                }
+              },
+              "queryRef": "public category.Top Category",
+              "nativeQueryRef": "Top Category"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a8b583860ed1c9ab40d0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public category"
+              }
+            },
+            "Property": "Top Category"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

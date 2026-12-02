@@ -1,0 +1,74 @@
+table 'public store'
+	lineageTag: f2b6223e-eb14-483e-9eeb-1fe65b2a4d4e
+
+	measure 'Top Store' =
+			
+			VAR StoreRanking =
+			    TOPN(
+			        1,
+			        ADDCOLUMNS(
+			            VALUES('public store'[store_id]),
+			            "StoreRevenue", [Total Revenue]
+			        ),
+			        [StoreRevenue], DESC,
+			        'public store'[store_id], ASC
+			    )
+			RETURN
+			    "Store " &
+			    CONCATENATEX(
+			        StoreRanking,
+			        'public store'[store_id],
+			        ", "
+			    )
+		lineageTag: df06a019-6b16-4b11-ac66-931306a3a1af
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b9b0d44-37fe-4627-94ee-23ec893b0c23
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager_staff_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a299cf4c-d9ca-4f2e-90a3-0a16656de23d
+		summarizeBy: sum
+		sourceColumn: manager_staff_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f2daf910-f580-4248-9bae-3bc4f748e124
+		summarizeBy: sum
+		sourceColumn: address_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_update
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e0a7b36a-0e58-44a1-8ff1-4f9f97b5e89e
+		summarizeBy: none
+		sourceColumn: last_update
+
+		variation Variation
+			isDefault
+			relationship: f30f2ee2-8e07-42ac-bf27-0cdaa8c3abea
+			defaultHierarchy: LocalDateTable_d1095b2d-05de-4b8c-9e7a-ce655e6508b6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public store' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "dvdrental"),
+				    public_store = Source{[Schema="public",Item="store"]}[Data]
+				in
+				    public_store
+

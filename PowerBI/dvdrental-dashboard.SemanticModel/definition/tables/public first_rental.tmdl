@@ -1,0 +1,37 @@
+table 'public first_rental'
+	lineageTag: 043a9a75-b10e-4a7a-ae76-65eb89cc3ffe
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 536bf841-92f4-42bb-9f47-72afc78bfc95
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_rental_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f9e51f22-25c4-417f-8b85-cb47cc1e9942
+		summarizeBy: none
+		sourceColumn: first_rental_date
+
+		variation Variation
+			isDefault
+			relationship: 2d7e8ace-ab20-4279-acfc-da68df90e783
+			defaultHierarchy: LocalDateTable_1e1b7cb9-d4fd-4812-b0fe-37f8d1e87901.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public first_rental' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "dvdrental"),
+				    public_first_rental = Source{[Schema="public",Item="first_rental"]}[Data]
+				in
+				    public_first_rental
+
+	annotation PBI_ResultType = Table
+
